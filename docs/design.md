@@ -371,6 +371,10 @@ entry's host and keeps entity history.
 
 ## Testing
 
+The harness is Home Assistant's own `pytest-homeassistant`, each release pinned to the Home
+Assistant release of the same number. CI takes the newest and prints the version it ran;
+what each upgrade was checked for is in [`upgrades.md`](upgrades.md).
+
 The device is single-session, has no NAK and matches replies by position, so no test
 touches it:
 
