@@ -7,6 +7,8 @@ venv/
 .ruff_cache/
 .mypy_cache/
 .coverage
+# Written by pytest-homeassistant's shared hass config dir during tests.
+tests/testing_config/
 htmlcov/
 dist/
 build/

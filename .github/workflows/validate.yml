@@ -34,30 +34,43 @@ jobs:
       - uses: astral-sh/ruff-action@v3
 
   pytest:
-    name: pytest (py${{ matrix.python-version }})
+    # The name is a required status check on main: keep it, or change the
+    # branch protection with it.
+    name: pytest (py3.14)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # 3.13 is what pyproject claims to support; 3.14 is what Home Assistant
-        # actually ships on. Testing only one of them leaves the other a claim
-        # rather than a fact.
-        python-version: ["3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          # Every Home Assistant release this integration supports needs Python
+          # 3.14.2 or later (2026.9.0 on PyPI says so). There used to be a 3.13
+          # leg: pip could only find Home Assistant 2026.2.3 for it, older than
+          # the manifest's minimum, so it tested a version nobody can run this on.
+          python-version: "3.14"
           cache: pip
 
       - name: Install test dependencies
-        # pytest-homeassistant-custom-component pins the Home Assistant version
-        # it was generated against, so it drags in HA itself. That is the point:
-        # the suite runs against real HA internals, not a stub.
+        # pytest-homeassistant is Home Assistant's own test package. Each
+        # release pins the Home Assistant release of the same number, so it
+        # drags in HA itself: the suite runs against real HA internals, not a
+        # stub. Unpinned above the floor it is the newest release, so the weekly
+        # run meets a new Home Assistant before the house does. The floor keeps
+        # pip off 0.1.x, an unrelated 2020 plugin with the same name.
+        #
+        # It replaced pytest-homeassistant-custom-component, whose last release
+        # pins 2026.10.4: from November 2026 this job kept passing on that
+        # while Home Assistant moved on.
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest-homeassistant-custom-component pytest-cov
+          python -m pip install "pytest-homeassistant>=2026.11" pytest-cov
+
+      - name: Home Assistant version under test
+        # "The tests passed" means little without it, and nothing else in the
+        # log says it.
+        run: |
+          python -c "from homeassistant.const import __version__ as v; print(f'Home Assistant {v}')" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Run tests
         run: |

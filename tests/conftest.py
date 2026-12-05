@@ -1,7 +1,10 @@
 """Shared fixtures for the Sonance DSP integration tests.
 
-Harness: ``pytest-homeassistant-custom-component`` with ``asyncio_mode = auto``
-(set in ``pyproject.toml``), so async tests and async fixtures need no marker.
+Harness: ``pytest-homeassistant``, Home Assistant's own test package, with
+``asyncio_mode = auto`` (set in ``pyproject.toml``), so async tests and async
+fixtures need no marker. It replaced ``pytest-homeassistant-custom-component``,
+which stopped at Home Assistant 2026.10.4. Its ``hass`` fixture enables custom
+integrations by itself.
 
 Only fixtures that are actually exercised by the current test suite live here.
 The scaffold this replaced also sketched a ``mock_setup_entry`` fixture and a
@@ -58,23 +61,3 @@ def skip_requirements_install() -> Generator[None]:
         return_value=True,
     ):
         yield
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(request: pytest.FixtureRequest) -> None:
-    """Enable custom integrations, but only for tests that use ``hass``.
-
-    ``enable_custom_integrations`` (from pytest-homeassistant-custom-component)
-    pops ``loader.DATA_CUSTOM_COMPONENTS`` so the loader re-scans and picks up
-    ``custom_components/sonance_dsp`` -- and it requires the ``hass`` fixture to
-    do it.
-
-    Making that autouse unconditionally would spin up a full HomeAssistant
-    instance for every test in the suite, including the pure-unit HTTP tests
-    that never touch hass. That is slow, and it drags each of them into HA's
-    lingering-timer and unclosed-session checks for no benefit. So this pulls
-    it in only when the test has already asked for ``hass`` somewhere in its
-    fixture closure.
-    """
-    if "hass" in request.fixturenames:
-        request.getfixturevalue("enable_custom_integrations")
