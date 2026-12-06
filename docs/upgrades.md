@@ -157,6 +157,10 @@ copy. Until a newer tag exists, HACS offers 0.5.2 with its 2026.9 minimum, which
 true of 0.5.2: its code is unchanged here, and it passed its tests on 2026.10.4 on
 2026-11-30.
 
+So the version is now 0.5.3, as #24 went to 0.5.2 so that HACS had a release carrying its
+new links. The repo writes down no release procedure; this follows that precedent, and
+nothing is tagged. 0.5.3's code is 0.5.2's, with only `manifest.json`'s version changed:
+once tagged, HACS on the Pi offers it as an update with nothing new in it but the minimum.
 
 ### What runs on the Pi
 
