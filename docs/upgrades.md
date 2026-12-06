@@ -145,9 +145,10 @@ run on anything older was the old package's, on 2026.10.4, on 2026-11-30. A mini
 cannot run is a promise nothing checks, and the house is on 2026.11.3 anyway.
 
 Now `hacs.json` (`"homeassistant": "2026.11.0"`) and the README say 2026.11, the oldest
-release CI can install, and the suite passes on it (above). HACS checks only that
-`homeassistant` is a string, and hassfest does not read `hacs.json`; both pass in CI with
-the new value.
+release the test package has. The suite passes on it locally (above), but CI runs only the
+newest release, so nothing re-checks the minimum on each change
+([unverified](#still-unverified)). HACS checks only that `homeassistant` is a string, and
+hassfest does not read `hacs.json`; both pass in CI with the new value.
 
 **It reaches HACS only with a release.** HACS reads `hacs.json` at the latest release tag,
 not the default branch: in its source (`repositories/base.py` on hacs/integration's
@@ -172,6 +173,9 @@ dialog may not have been opened since.
 
 ### Still unverified
 
+- **The minimum, from now on.** CI takes the newest Home Assistant, so 2026.11.0 was checked
+  by local runs on 2026-12-06, the last on this change's final code, not by CI. A CI job
+  pinned to `pytest-homeassistant==2026.11.0` would keep checking it; there is none.
 - **Which `hacs.json` HACS reads.** The release tag, from HACS's source; the HACS the Pi
   runs was not checked.
 - **The files on the Pi**, matched by version number only, not compared with the repo.
