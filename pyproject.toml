@@ -22,7 +22,9 @@ addopts = "-p no:respx"
 testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py313"
+# Matches requires-python. On this target `ruff format` would also drop the
+# parentheses from `except (A, B):`, which parses only on 3.14 and later.
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]

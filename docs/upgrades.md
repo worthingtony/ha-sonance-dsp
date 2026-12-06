@@ -84,7 +84,7 @@ or the Supervisor's `supervisor/api` command and ingress headers; none is someth
 code imports or calls.
 
 **Developer posts.** Read in full: the two on device info, `UpdateFailedUnreachable`, the
-`Undefined` sentinel, and the two on the Marketplace; from November, the ones on `step_id`
+`Undefined` sentinel, and the two on the Marketplace; from October, the ones on `step_id`
 and on config entry functions returning `None` (custom integrations may still return a
 boolean). The rest the release links (apps, cover tilt, dashboard cards, the vacuum repair,
 frontend components, README sections, dashboard demos, Bluetooth, button events,
