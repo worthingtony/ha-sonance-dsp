@@ -34,7 +34,7 @@ behind a streamer at **fixed line-out** the amp is the only working volume in th
 | DSP 8-130 MKIII | untested |
 | DSP 2-150, DSP 2-750 | same protocol, 2 sources and group A only; untested |
 
-Needs Home Assistant 2026.9 or later, and the amp reachable on TCP 52000 and HTTP 80. The
+Needs Home Assistant 2026.11 or later, and the amp reachable on TCP 52000 and HTTP 80. The
 amp allows **one control connection**, which this holds, so it cannot share an amp with
 another controller (Savant, Control4, RTI, Crestron).
 
