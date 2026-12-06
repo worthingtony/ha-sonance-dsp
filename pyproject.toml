@@ -1,22 +1,30 @@
 [project]
 name = "ha-sonance-dsp"
-version = "0.5.2"
+version = "0.5.3"
 description = "Home Assistant integration for Sonance DSP amplifiers over IP"
-requires-python = ">=3.13"
+requires-python = ">=3.14.2"
 
 [dependency-groups]
 dev = [
-    "pytest-homeassistant-custom-component",
+    # Home Assistant's own test package, which pins the HA release it matches.
+    # The floor matters: 0.1.x on PyPI is an unrelated 2020 plugin.
+    "pytest-homeassistant>=2026.11",
     "pytest-cov",
     "ruff",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Lets Home Assistant install its httpx alias before respx is imported, as
+# pytest-homeassistant's README asks.
+addopts = "-p no:respx"
 testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py313"
+# Matches requires-python. On this target `ruff format` would also drop the
+# parentheses from `except (A, B):`, which parses only on 3.14 and later.
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]

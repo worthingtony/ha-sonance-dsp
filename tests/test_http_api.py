@@ -13,7 +13,7 @@ Two things are load-bearing here and are asserted rather than assumed:
   ``SonanceHttpError``, because the coordinator catches exactly that to keep
   volume control working when group power is unavailable.
 
-Mocking: ``AiohttpClientMocker`` from pytest-homeassistant-custom-component.
+Mocking: ``AiohttpClientMocker`` from pytest-homeassistant.
 ``create_session()`` hands back a real ``ClientSession`` with ``_request``
 swapped out, which is the right seam for this code -- ``SonanceHttpApi`` is
 handed a session rather than fetching one from hass, so no HomeAssistant
@@ -28,7 +28,7 @@ from collections.abc import AsyncGenerator
 
 import aiohttp
 import pytest
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.sonance_dsp.http_api import (
     AmplifierIdentity,
